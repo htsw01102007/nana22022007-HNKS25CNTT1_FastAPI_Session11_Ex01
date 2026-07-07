@@ -24,4 +24,4 @@ class StandardResponse(BaseModel):
     error: Optional[str] = None
     data: Optional[Any] = None
     path: str
-    timestamp: str = Field(default_factory=lambda: datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"))
+    timestamp: str
