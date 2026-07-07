@@ -30,7 +30,7 @@ def add_parking_slot(slot: ParkingSlotCreate, request: Request, db: Session = De
         message="Thêm vị trí đỗ xe thành công",
         error=None,
         data=ParkingSlotSchema.model_validate(result),
-        path=request.url.path
+        path=request.url.path,
         timestamp=datetime.now(timezone.utc).isoformat()+"Z"
     )
 
@@ -45,7 +45,7 @@ def get_all_parking_slots(request: Request, db: Session = Depends(get_db)):
         message="Lấy danh sách vị trí đỗ xe thành công",
         error=None,
         data=data_list,
-        path=request.url.path
+        path=request.url.path,
         timestamp=datetime.now(timezone.utc).isoformat()+"Z"
     )
 
@@ -59,7 +59,7 @@ def get_parking_slot_detail(slot_id: int, request: Request, db: Session = Depend
             message="Parking slot not found",
             error="Not Found",
             data=None,
-            path=request.url.path
+            path=request.url.path,
             timestamp=datetime.now(timezone.utc).isoformat()+"Z"
         )
         raise HTTPException(
@@ -72,6 +72,6 @@ def get_parking_slot_detail(slot_id: int, request: Request, db: Session = Depend
         message="Lấy chi tiết vị trí đỗ xe thành công",
         error=None,
         data=ParkingSlotSchema.model_validate(slot),
-        path=request.url.path
+        path=request.url.path,
         timestamp=datetime.now(timezone.utc).isoformat()+"Z"
     )
