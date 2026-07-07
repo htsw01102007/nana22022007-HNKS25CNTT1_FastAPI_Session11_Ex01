@@ -2,6 +2,7 @@ from fastapi import FastAPI, HTTPException, status, Depends, Request
 from database import engine, Base, SessionLocal
 from schemas import ParkingSlotCreate, StandardResponse, ParkingSlotSchema
 from sqlalchemy.orm import Session
+from datetime import datetime, timezone
 import UserService 
 
 app = FastAPI()
