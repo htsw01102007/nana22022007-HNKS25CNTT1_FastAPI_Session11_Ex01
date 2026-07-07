@@ -31,6 +31,7 @@ def add_parking_slot(slot: ParkingSlotCreate, request: Request, db: Session = De
         error=None,
         data=ParkingSlotSchema.model_validate(result),
         path=request.url.path
+        timestamp=datetime.now(timezone.utc).isoformat()+"Z"
     )
 
 @app.get("/parking-slots", response_model=StandardResponse, status_code=status.HTTP_200_OK)
@@ -45,6 +46,7 @@ def get_all_parking_slots(request: Request, db: Session = Depends(get_db)):
         error=None,
         data=data_list,
         path=request.url.path
+        timestamp=datetime.now(timezone.utc).isoformat()+"Z"
     )
 
 @app.get("/parking-slots/{slot_id}", response_model=StandardResponse, status_code=status.HTTP_200_OK)
@@ -58,6 +60,7 @@ def get_parking_slot_detail(slot_id: int, request: Request, db: Session = Depend
             error="Not Found",
             data=None,
             path=request.url.path
+            timestamp=datetime.now(timezone.utc).isoformat()+"Z"
         )
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
@@ -70,4 +73,5 @@ def get_parking_slot_detail(slot_id: int, request: Request, db: Session = Depend
         error=None,
         data=ParkingSlotSchema.model_validate(slot),
         path=request.url.path
+        timestamp=datetime.now(timezone.utc).isoformat()+"Z"
     )
